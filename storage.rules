@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Publicly readable videos (read-only)
+    match /videos/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Default: lock everything else down
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
